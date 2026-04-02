@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOLARISFURY | Official Shop & Sparing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --solar-gold: #fbbf24;
+            --solar-orange: #f59e0b;
+            --space-dark: #050505;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--space-dark);
+            color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .orbitron { font-family: 'Orbitron', sans-serif; }
+
+        /* Glow Effects */
+        .bg-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Glass Card Solaris Style */
+        .glass-card {
+            background: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: var(--solar-gold);
+            transform: translateY(-5px);
+            background: rgba(251, 191, 36, 0.03);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 20px rgba(251, 191, 36, 0.1);
+        }
+
+        /* Solaris Button */
+        .btn-solar {
+            background: linear-gradient(135deg, var(--solar-gold) 0%, var(--solar-orange) 100%);
+            color: black;
+            font-weight: 900;
+            clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-solar:hover {
+            transform: scale(1.02) translateY(-2px);
+            box-shadow: 0 0 30px rgba(251, 191, 36, 0.4);
+            filter: brightness(1.1);
+        }
+
+        /* Inputs Customization */
+        input, select {
+            background: rgba(255,255,255,0.03) !important;
+            border: 1px solid rgba(255,255,255,0.1) !important;
+            color: white !important;
+            border-radius: 12px;
+            padding: 14px 18px;
+            outline: none;
+            width: 100%;
+            font-size: 13px;
+            transition: all 0.3s;
+        }
+        input:focus, select:focus {
+            border-color: var(--solar-gold) !important;
+            background: rgba(251, 191, 36, 0.05) !important;
+        }
+
+        .nav-link {
+            position: relative;
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -6px;
+            left: 0;
+            background: var(--solar-gold);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        .status-badge {
+            font-size: 10px;
+            padding: 6px 14px;
+            border-radius: 8px;
+            text-transform: uppercase;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+        .status-open { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid #10b981; }
+        .status-closed { background: rgba(239, 68, 68, 0.15); color: #ef4444; border: 1px solid #ef4444; }
+
+        #admin-panel {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            background: rgba(5, 5, 5, 0.95);
+            border: 1px solid var(--solar-gold);
+            padding: 24px;
+            border-radius: 24px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.9);
+            width: 300px;
+        }
+
+        .glow-text {
+            text-shadow: 0 0 15px rgba(251, 191, 36, 0.4);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #222; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--solar-gold); }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasi -->
+    <nav class="fixed w-full z-[100] px-6 py-5 md:px-16 flex justify-between items-center bg-black/80 backdrop-blur-xl border-b border-white/5">
+        <div class="flex items-center gap-4">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-tr from-amber-500 to-yellow-200 rounded-lg flex items-center justify-center shadow-lg">
+                    <i data-lucide="zap" class="text-black w-6 h-6 fill-black"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="orbitron text-xl font-black tracking-tighter leading-none uppercase italic">SOLARIS<span class="text-amber-500">FURY</span></span>
+                    <span class="text-[8px] tracking-[0.3em] font-bold text-zinc-500 uppercase">Premium Ecosystem</span>
+                </div>
+            </a>
+        </div>
+        
+        <div class="hidden lg:flex items-center gap-10 uppercase tracking-widest text-zinc-400">
+            <a href="index.html" class="nav-link hover:text-white">Beranda</a>
+            <a href="#pb-cash" class="nav-link hover:text-white">PB Cash</a>
+            <a href="#items" class="nav-link hover:text-white">Sparing</a>
+            <a href="#items" class="nav-link hover:text-white">Jersey</a>
+            <button onclick="loginAdmin()" class="opacity-0 w-4 h-4"></button>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <div class="text-right hidden sm:block">
+                <p class="text-[8px] text-zinc-500 font-bold uppercase tracking-widest leading-tight">Customer Service</p>
+                <p class="text-[10px] text-amber-500 font-black orbitron">24/7 SUPPORT</p>
+            </div>
+            <a href="https://wa.me/6285352002602" target="_blank" class="w-10 h-10 flex items-center justify-center rounded-full border border-white/10 hover:border-amber-500 transition-colors">
+                <i data-lucide="message-circle" class="w-5 h-5 text-zinc-400"></i>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Header -->
+    <section class="pt-48 pb-20 px-6 text-center relative overflow-hidden">
+        <div class="bg-glow top-0 left-1/2 -translate-x-1/2 opacity-60"></div>
+        <div class="inline-block px-4 py-1.5 border border-amber-500/30 rounded-full mb-8 bg-amber-500/5 backdrop-blur-sm">
+            <span class="text-[10px] font-black text-amber-500 uppercase tracking-[0.3em]">Official Solaris Marketplace 2026</span>
+        </div>
+        <h1 class="orbitron text-5xl md:text-8xl font-black italic mb-6 tracking-tighter uppercase glow-text leading-tight">
+            SOLARIS <span class="text-amber-500">MARKET</span>
+        </h1>
+        <p class="text-zinc-400 max-w-2xl mx-auto text-sm md:text-base font-medium mb-12 leading-relaxed">
+            Distributor resmi Point Blank Cash legal, pemesanan jersey tim eksklusif, 
+            dan pendaftaran sparing (CW) profesional dalam satu platform terintegrasi.
+        </p>
+    </section>
+
+    <!-- PB Cash Section -->
+    <section id="pb-cash" class="py-12 px-6 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-center gap-6 mb-16 px-4">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-amber-500/10 rounded-xl flex items-center justify-center border border-amber-500/20">
+                    <i data-lucide="coins" class="text-amber-500 w-6 h-6"></i>
+                </div>
+                <div>
+                    <h2 class="orbitron text-3xl font-black italic uppercase tracking-tight leading-none">PB Cash <span class="text-amber-500">Topup</span></h2>
+                    <span class="text-[10px] text-zinc-500 uppercase font-bold tracking-[0.2em]">Legal & Instant Process</span>
+                </div>
+            </div>
+            <div class="h-[1px] flex-1 bg-gradient-to-r from-amber-500/30 to-transparent hidden md:block"></div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+            <!-- Item Prices -->
+            <div class="glass-card p-6 md:p-8 rounded-[32px] flex flex-col items-center text-center">
+                <div class="w-16 h-16 bg-zinc-900/50 rounded-2xl flex items-center justify-center mb-6 border border-white/5">
+                    <i data-lucide="gem" class="text-amber-500 w-8 h-8 opacity-60"></i>
+                </div>
+                <h3 class="orbitron text-base font-bold mb-1 uppercase text-zinc-200">1,200 Cash</h3>
+                <p class="text-amber-500 text-sm mb-6 font-black italic">IDR 10.000</p>
+                <a href="https://www.pointblank.id/gold/main" target="_blank" class="btn-solar w-full py-3.5 text-[10px] uppercase tracking-widest">Beli</a>
+            </div>
+
+            <div class="glass-card p-6 md:p-8 rounded-[32px] flex flex-col items-center text-center relative border-amber-500/30 shadow-2xl">
+                <div class="absolute -top-3 px-3 py-1 bg-amber-500 text-black text-[8px] font-black uppercase rounded-full tracking-widest shadow-lg shadow-amber-500/30">Most Popular</div>
+                <div class="w-16 h-16 bg-amber-500/10 rounded-2xl flex items-center justify-center mb-6 border border-amber-500/20">
+                    <i data-lucide="gem" class="text-amber-500 w-8 h-8"></i>
+                </div>
+                <h3 class="orbitron text-base font-bold mb-1 uppercase">2,400 Cash</h3>
+                <p class="text-amber-500 text-sm mb-6 font-black italic">IDR 20.000</p>
+                <a href="https://www.pointblank.id/gold/main" target="_blank" class="btn-solar w-full py-3.5 text-[10px] uppercase tracking-widest">Beli</a>
+            </div>
+
+            <div class="glass-card p-6 md:p-8 rounded-[32px] flex flex-col items-center text-center">
+                <div class="w-16 h-16 bg-zinc-900/50 rounded-2xl flex items-center justify-center mb-6 border border-white/5 text-zinc-400">
+                    <i data-lucide="gem" class="w-8 h-8 opacity-60"></i>
+                </div>
+                <h3 class="orbitron text-base font-bold mb-1 uppercase text-zinc-200">6,000 Cash</h3>
+                <p class="text-amber-500 text-sm mb-6 font-black italic">IDR 50.000</p>
+                <a href="https://www.pointblank.id/gold/main" target="_blank" class="btn-solar w-full py-3.5 text-[10px] uppercase tracking-widest">Beli</a>
+            </div>
+
+            <div class="glass-card p-6 md:p-8 rounded-[32px] flex flex-col items-center text-center">
+                <div class="w-16 h-16 bg-zinc-900/50 rounded-2xl flex items-center justify-center mb-6 border border-white/5">
+                    <i data-lucide="gem" class="text-amber-500 w-8 h-8 opacity-60"></i>
+                </div>
+                <h3 class="orbitron text-base font-bold mb-1 uppercase text-zinc-200">12,000 Cash</h3>
+                <p class="text-amber-500 text-sm mb-6 font-black italic">IDR 100.000</p>
+                <a href="https://www.pointblank.id/gold/main" target="_blank" class="btn-solar w-full py-3.5 text-[10px] uppercase tracking-widest">Beli</a>
+            </div>
+
+            <div class="glass-card p-6 md:p-8 rounded-[32px] flex flex-col items-center text-center">
+                <div class="w-16 h-16 bg-zinc-900/50 rounded-2xl flex items-center justify-center mb-6 border border-white/5">
+                    <i data-lucide="gem" class="text-amber-500 w-8 h-8 opacity-60"></i>
+                </div>
+                <h3 class="orbitron text-base font-bold mb-1 uppercase text-zinc-200">24,000 Cash</h3>
+                <p class="text-amber-500 text-sm mb-6 font-black italic">IDR 200.000</p>
+                <a href="https://www.pointblank.id/gold/main" target="_blank" class="btn-solar w-full py-3.5 text-[10px] uppercase tracking-widest">Beli</a>
+            </div>
+
+            <div class="glass-card p-6 md:p-8 rounded-[32px] flex flex-col items-center text-center border-amber-500/20">
+                <div class="w-16 h-16 bg-amber-500/10 rounded-2xl flex items-center justify-center mb-6 border border-amber-500/20">
+                    <i data-lucide="gem" class="text-amber-500 w-8 h-8"></i>
+                </div>
+                <h3 class="orbitron text-base font-bold mb-1 uppercase">30,000 Cash</h3>
+                <p class="text-amber-500 text-sm mb-6 font-black italic">IDR 250.000</p>
+                <a href="https://www.unipin.com/id/point-blank" target="_blank" class="btn-solar w-full py-3.5 text-[10px] uppercase tracking-widest">Beli</a>
+            </div>
+
+            <div class="glass-card p-6 md:p-8 rounded-[32px] flex flex-col items-center text-center border-amber-500/30 shadow-xl">
+                 <div class="absolute -top-3 px-3 py-1 bg-zinc-800 text-amber-500 text-[8px] font-black uppercase rounded-full tracking-widest border border-amber-500/40">Best Value</div>
+                <div class="w-16 h-16 bg-amber-500/10 rounded-2xl flex items-center justify-center mb-6 border border-amber-500/20">
+                    <i data-lucide="gem" class="text-amber-500 w-8 h-8"></i>
+                </div>
+                <h3 class="orbitron text-base font-bold mb-1 uppercase">60,000 Cash</h3>
+                <p class="text-amber-500 text-sm mb-6 font-black italic">IDR 500.000</p>
+                <a href="https://www.unipin.com/id/point-blank" target="_blank" class="btn-solar w-full py-3.5 text-[10px] uppercase tracking-widest">Beli</a>
+            </div>
+
+            <div class="glass-card p-6 md:p-8 rounded-[32px] flex flex-col items-center text-center">
+                <div class="w-16 h-16 bg-zinc-900/50 rounded-2xl flex items-center justify-center mb-6 border border-white/5">
+                    <i data-lucide="gem" class="text-amber-500 w-8 h-8 opacity-60"></i>
+                </div>
+                <h3 class="orbitron text-base font-bold mb-1 uppercase text-zinc-200">90,000 Cash</h3>
+                <p class="text-amber-500 text-sm mb-6 font-black italic">IDR 750.000</p>
+                <a href="https://www.unipin.com/id/point-blank" target="_blank" class="btn-solar w-full py-3.5 text-[10px] uppercase tracking-widest">Beli</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="items" class="py-24 px-6 max-w-7xl mx-auto relative">
+        <div class="bg-glow -right-20 top-40 opacity-30"></div>
+        
+        <div class="flex flex-col md:flex-row md:items-center gap-6 mb-16 px-4">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-amber-500/10 rounded-xl flex items-center justify-center border border-amber-500/20">
+                    <i data-lucide="star" class="text-amber-500 w-6 h-6"></i>
+                </div>
+                <div>
+                    <h2 class="orbitron text-3xl font-black italic uppercase tracking-tight leading-none">Premium <span class="text-amber-500">Services</span></h2>
+                    <span class="text-[10px] text-zinc-500 uppercase font-bold tracking-[0.2em]">Exclusively for Elite Teams</span>
+                </div>
+            </div>
+            <div class="h-[1px] flex-1 bg-gradient-to-r from-amber-500/30 to-transparent hidden md:block"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Sparing System -->
+            <div class="glass-card p-10 md:p-12 rounded-[48px] border-white/5 relative overflow-hidden group">
+                <div id="slot-status-ui" class="absolute top-10 right-10 status-badge status-open italic font-black">Slot: Loading...</div>
+                
+                <div class="flex items-center gap-5 mb-12">
+                    <div class="w-14 h-14 bg-amber-500 flex items-center justify-center rounded-2xl shadow-lg shadow-amber-500/20">
+                        <i data-lucide="swords" class="w-7 h-7 text-black fill-black/20"></i>
+                    </div>
+                    <div>
+                        <h3 class="orbitron text-2xl font-black uppercase italic leading-none mb-1">Jadwal Sparing</h3>
+                        <p class="text-[9px] font-bold text-zinc-500 uppercase tracking-widest">Challenger Welcome (CW)</p>
+                    </div>
+                </div>
+                
+                <div id="sparing-form-content">
+                    <div class="grid grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-[9px] uppercase font-black text-zinc-500 mb-3 tracking-widest ml-1">Pilih Tanggal</label>
+                            <input type="date" id="sparing-date" onclick="this.showPicker()">
+                        </div>
+                        <div>
+                            <label class="block text-[9px] uppercase font-black text-zinc-500 mb-3 tracking-widest ml-1">Waktu (WIB)</label>
+                            <input type="time" id="sparing-start" onclick="this.showPicker()">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-[9px] uppercase font-black text-zinc-500 mb-3 tracking-widest ml-1">Format Pemain</label>
+                            <select id="sparing-players">
+                                <option value="5v5">5 VS 5 (Classic)</option>
+                                <option value="6v6">6 VS 6</option>
+                                <option value="7v7">7 VS 7</option>
+                                <option value="8v8">8 VS 8</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[9px] uppercase font-black text-zinc-500 mb-3 tracking-widest ml-1">Pilihan Map</label>
+                            <select id="sparing-map">
+                                <option value="Luxville">Luxville</option>
+                                <option value="Downtown">Downtown</option>
+                                <option value="Stormtube">Stormtube</option>
+                                <option value="Blowcity">Blowcity</option>
+                                <option value="Midtown">Midtown</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-10">
+                        <label class="block text-[9px] uppercase font-black text-zinc-500 mb-3 tracking-widest ml-1">Nama Clan Penantang</label>
+                        <input type="text" id="sparing-clan" placeholder="Masukan nama clan anda...">
+                    </div>
+                    <button id="btn-sparing-submit" onclick="sendSparingRequest()" class="btn-solar w-full py-5 text-xs uppercase tracking-[0.2em]">KIRIM TANTANGAN SPARING</button>
+                    <div class="flex items-center justify-center gap-3 mt-6">
+                        <span class="w-1 h-1 bg-amber-500 rounded-full"></span>
+                        <p class="text-[9px] text-zinc-500 uppercase font-black tracking-[0.2em]">Standard Solaris Tournament Rules Apply</p>
+                        <span class="w-1 h-1 bg-amber-500 rounded-full"></span>
+                    </div>
+                </div>
+
+                <div id="sparing-closed-content" class="hidden text-center py-20">
+                    <div class="w-24 h-24 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-8 border border-white/5">
+                        <i data-lucide="lock" class="w-10 h-10 text-zinc-700"></i>
+                    </div>
+                    <p class="orbitron text-2xl font-black italic uppercase text-zinc-500 mb-2">Slot Sparing Penuh</p>
+                    <p class="text-[10px] text-zinc-700 font-bold tracking-widest uppercase italic">Silahkan cek kembali besok pagi</p>
+                </div>
+            </div>
+
+            <!-- Jersey System -->
+            <div class="glass-card p-10 md:p-12 rounded-[48px] border-white/5 relative overflow-hidden group">
+                <div class="flex items-center gap-5 mb-12">
+                    <div class="w-14 h-14 bg-white/5 border border-white/10 flex items-center justify-center rounded-2xl">
+                        <i data-lucide="shirt" class="w-7 h-7 text-amber-500"></i>
+                    </div>
+                    <div>
+                        <h3 class="orbitron text-2xl font-black uppercase italic leading-none mb-1">Jersey Solaris 2026</h3>
+                        <p class="text-[9px] font-bold text-zinc-500 uppercase tracking-widest">Official Team Apparel</p>
+                    </div>
+                </div>
+
+                <div class="space-y-8">
+                    <div>
+                        <label class="block text-[9px] uppercase font-black text-zinc-500 mb-3 tracking-widest ml-1">Nickname Custom</label>
+                        <input type="text" id="jersey-name" placeholder="Contoh: SOLAR_FURY">
+                    </div>
+                    <div>
+                        <label class="block text-[9px] uppercase font-black text-zinc-500 mb-3 tracking-widest ml-1">Pilih Ukuran</label>
+                        <select id="jersey-size">
+                            <option value="S">Small (S)</option>
+                            <option value="M">Medium (M)</option>
+                            <option value="L">Large (L)</option>
+                            <option value="XL">Extra Large (XL)</option>
+                            <option value="XXL">Double XL (XXL)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="p-6 bg-white/5 rounded-3xl border border-white/5">
+                        <h4 class="text-[9px] font-black uppercase text-amber-500 tracking-[0.2em] mb-4">Product Specifications</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-center gap-3 text-[10px] text-zinc-400 font-semibold uppercase">
+                                <i data-lucide="check-circle" class="w-3 h-3 text-amber-500"></i> Tech-Dry Microfiber Mesh
+                            </li>
+                            <li class="flex items-center gap-3 text-[10px] text-zinc-400 font-semibold uppercase">
+                                <i data-lucide="check-circle" class="w-3 h-3 text-amber-500"></i> 4K High-Res Sublimation
+                            </li>
+                            <li class="flex items-center gap-3 text-[10px] text-zinc-400 font-semibold uppercase">
+                                <i data-lucide="check-circle" class="w-3 h-3 text-amber-500"></i> Anti-Bacterial Fabric
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button id="btn-jersey-submit" onclick="sendJerseyOrder()" class="btn-solar w-full py-5 text-xs uppercase tracking-[0.2em]">PESAN SEKARANG VIA WA</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 border-t border-white/5 bg-black px-6 text-center">
+        <div class="orbitron text-2xl font-black italic tracking-tighter uppercase mb-8">SOLARIS<span class="text-amber-500">FURY</span></div>
+        <div class="flex justify-center gap-12 opacity-10 grayscale mb-12 flex-wrap">
+            <span class="font-black text-xl italic uppercase tracking-tighter">UniPin</span>
+            <span class="font-black text-xl italic uppercase tracking-tighter">Zepetto</span>
+            <span class="font-black text-xl italic uppercase tracking-tighter">CodaShop</span>
+            <span class="font-black text-xl italic uppercase tracking-tighter">Garena</span>
+        </div>
+        <p class="text-zinc-700 text-[9px] font-black uppercase tracking-[0.6em]">Copyright © 2026 Solaris Ecosystem. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Admin Panel Logic -->
+    <div id="admin-panel" class="glass-card">
+        <div class="flex items-center justify-between mb-8">
+            <h3 class="orbitron text-amber-500 text-sm italic font-black uppercase tracking-tight">Admin System</h3>
+            <button onclick="closeAdminPanel()" class="text-zinc-600 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <div class="space-y-4">
+            <button onclick="handleSetSlot(true)" class="w-full bg-emerald-600/20 text-emerald-500 border border-emerald-500/30 py-3 text-[9px] font-black uppercase rounded-xl hover:bg-emerald-600 hover:text-white transition-all">Buka Slot Sparing</button>
+            <button onclick="handleSetSlot(false)" class="w-full bg-red-600/20 text-red-500 border border-red-500/30 py-3 text-[9px] font-black uppercase rounded-xl hover:bg-red-600 hover:text-white transition-all">Tutup Slot Sparing</button>
+            <div class="h-[1px] bg-white/5 my-2"></div>
+            <p class="text-[8px] text-zinc-600 text-center font-bold uppercase tracking-widest">Automatic Slot Reset: 09:00 WIB</p>
+        </div>
+    </div>
+
+    <!-- Firebase Integration -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'solaris-fury-shop-main';
+
+        const initAuth = async () => {
+            try { await signInAnonymously(auth); } catch (e) { console.error(e); }
+        };
+        initAuth();
+
+        onAuthStateChanged(auth, (user) => {
+            if (!user) return;
+            const statusDoc = doc(db, 'artifacts', appId, 'public', 'data', 'shopStatus');
+            onSnapshot(statusDoc, (snap) => {
+                if (snap.exists()) {
+                    const data = snap.data();
+                    const today = new Date().toISOString().split('T')[0];
+                    if (data.lastUpdateDate !== today) {
+                        setDoc(statusDoc, { isOpen: true, lastUpdateDate: today }, { merge: true });
+                        updateSlotUI(true);
+                    } else {
+                        updateSlotUI(data.isOpen);
+                    }
+                } else {
+                    const today = new Date().toISOString().split('T')[0];
+                    setDoc(statusDoc, { isOpen: true, lastUpdateDate: today });
+                    updateSlotUI(true);
+                }
+            }, (err) => console.error(err));
+        });
+
+        function updateSlotUI(isOpen) {
+            const badge = document.getElementById('slot-status-ui');
+            const form = document.getElementById('sparing-form-content');
+            const closed = document.getElementById('sparing-closed-content');
+
+            if (isOpen) {
+                badge.textContent = "Slot: Available";
+                badge.className = "absolute top-10 right-10 status-badge status-open italic font-black";
+                form.classList.remove('hidden');
+                closed.classList.add('hidden');
+            } else {
+                badge.textContent = "Slot: Full / Closed";
+                badge.className = "absolute top-10 right-10 status-badge status-closed italic font-black";
+                form.classList.add('hidden');
+                closed.classList.remove('hidden');
+            }
+        }
+
+        window.handleSetSlot = async (status) => {
+            const statusDoc = doc(db, 'artifacts', appId, 'public', 'data', 'shopStatus');
+            const today = new Date().toISOString().split('T')[0];
+            await setDoc(statusDoc, { isOpen: status, lastUpdateDate: today }, { merge: true });
+        };
+    </script>
+
+    <script>
+        lucide.createIcons();
+        const adminPhone = "6285352002602";
+        const DISCORD_WEBHOOK = "https://discord.com/api/webhooks/1489363011604058174/YwIFKaIheaSFRMjfoAiIT2qs-nyIiCXJptv178UQdSwWERQQBEOB8jNWFUovgDmXM3wi";
+
+        async function postToDiscord(payload) {
+            try {
+                await fetch(DISCORD_WEBHOOK, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+            } catch (err) {
+                console.error("Discord logging failed:", err);
+            }
+        }
+
+        async function sendSparingRequest() {
+            const date = document.getElementById('sparing-date').value;
+            const start = document.getElementById('sparing-start').value;
+            const players = document.getElementById('sparing-players').value;
+            const map = document.getElementById('sparing-map').value;
+            const clan = document.getElementById('sparing-clan').value;
+
+            if(!date || !start || !clan) {
+                showModal("Lengkapi Tanggal, Jam, dan Nama Clan!");
+                return;
+            }
+
+            const message = `Halo Admin SOLARISFURY,\n\nKami dari Team/Clan: *${clan}* ingin menantang Sparing (CW) pada:\n\n📅 Tanggal: ${date}\n⏰ Jam: ${start} WIB\n👥 Format: ${players}\n🗺️ Map: ${map}\n\nRequest via Solaris Market.`;
+            
+            // Send to Discord
+            await postToDiscord({
+                username: "Nexus Sparing Commander",
+                embeds: [{
+                    title: "⚔️ TANTANGAN SPARING BARU",
+                    color: 15158332,
+                    fields: [
+                        { name: "Clan Penantang", value: clan, inline: true },
+                        { name: "Format", value: players, inline: true },
+                        { name: "Jadwal", value: `${date} @ ${start} WIB` },
+                        { name: "Map Utama", value: map }
+                    ],
+                    footer: { text: "Solaris Market Logs" },
+                    timestamp: new Date().toISOString()
+                }]
+            });
+
+            window.open(`https://wa.me/${adminPhone}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        async function sendJerseyOrder() {
+            const name = document.getElementById('jersey-name').value;
+            const size = document.getElementById('jersey-size').value;
+            
+            if(!name) { 
+                showModal("Mohon isi nickname punggung!"); 
+                return; 
+            }
+
+            const message = `Halo Admin SOLARISFURY,\n\nSaya ingin memesan Official Jersey 2026:\n\n👕 Nickname: *${name}*\n📏 Ukuran: *${size}*\n\nBagaimana pembayarannya?`;
+
+            // Send to Discord
+            await postToDiscord({
+                username: "Nexus Shop Master",
+                embeds: [{
+                    title: "🛒 PESANAN JERSEY BARU",
+                    color: 3447003,
+                    fields: [
+                        { name: "Nickname Custom", value: name, inline: true },
+                        { name: "Ukuran", value: size, inline: true }
+                    ],
+                    footer: { text: "Solaris Market Logs" },
+                    timestamp: new Date().toISOString()
+                }]
+            });
+
+            window.open(`https://wa.me/${adminPhone}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        function showModal(text) {
+            const modal = document.createElement('div');
+            modal.className = "fixed inset-0 z-[1000] flex items-center justify-center bg-black/95 p-6 backdrop-blur-md";
+            modal.innerHTML = `
+                <div class="glass-card p-10 rounded-[40px] text-center max-w-sm border-amber-500/20">
+                    <i data-lucide="info" class="w-16 h-16 text-amber-500 mx-auto mb-6"></i>
+                    <p class="orbitron font-black uppercase text-xs tracking-[0.1em] mb-8 leading-relaxed">${text}</p>
+                    <button onclick="this.parentElement.parentElement.remove()" class="btn-solar px-12 py-3 text-[10px] uppercase">Mengerti</button>
+                </div>`;
+            document.body.appendChild(modal);
+            lucide.createIcons();
+        }
+
+        function loginAdmin() {
+            const pass = prompt("Solaris Admin Access Code:");
+            if (pass === "solarisfury") {
+                document.getElementById('admin-panel').style.display = 'block';
+            }
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('admin-panel').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
